@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Ambiental — Ánodos de Grafito</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <span class="header-icon">&#9675;</span>
+    <h1>Dashboard ambiental — ánodos de grafito</h1>
+  </div>
+  <span id="lote-count">3 lotes registrados</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('resumen', this)">Resumen</button>
+  <button class="tab" onclick="showTab('registro', this)">Registrar lote</button>
+  <button class="tab" onclick="showTab('historial', this)">Historial</button>
+  <button class="tab" onclick="showTab('alertas', this)">Alertas</button>
+  <button class="tab" onclick="showTab('comparacion', this)">Antes / después</button>
+</div>
+
+<!-- RESUMEN -->
+<div id="tab-resumen" class="section active">
+  <p class="section-title">Indicadores del último lote</p>
+  <div class="cards" id="cards-resumen"></div>
+  <p class="section-title">Evolución por lote</p>
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#E24B4A"></span>HF (kg/t)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Recuperación (%)</span>
+  </div>
+  <div class="chart-wrap"><canvas id="chartEvol" role="img" aria-label="Evolución de indicadores por lote">Evolución de indicadores ambientales por lote.</canvas></div>
+</div>
+
+<!-- REGISTRO -->
+<div id="tab-registro" class="section">
+  <p class="section-title">Nuevo lote de producción</p>
+  <div class="form-grid">
+    <div class="form-group"><label>Código de lote</label><input type="text" id="f-codigo" placeholder="L-004"></div>
+    <div class="form-group"><label>Grafito procesado (t)</label><input type="number" id="f-masa" placeholder="10"></div>
+    <div class="form-group"><label>Método de purificación</label>
+      <select id="f-metodo">
+        <option value="quimica">Química (HF)</option>
+        <option value="termica">Térmica</option>
+        <option value="alcalina">Alcalina</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Consumo HF (kg)</label><input type="number" id="f-hf" placeholder="0"></div>
+    <div class="form-group"><label>Energía consumida (kWh)</label><input type="number" id="f-energia" placeholder="0"></div>
+    <div class="form-group"><label>Efluentes generados (m³)</label><input type="number" id="f-efluentes" placeholder="0"></div>
+    <div class="form-group"><label>Grafito recuperado (kg)</label><input type="number" id="f-recuperado" placeholder="0"></div>
+    <div class="form-group"><label>Pureza final (%)</label><input type="number" id="f-pureza" placeholder="99.5"></div>
+  </div>
+  <button class="btn-primary" onclick="registrarLote()">Registrar lote</button>
+  <p id="form-msg"></p>
+</div>
+
+<!-- HISTORIAL -->
+<div id="tab-historial" class="section">
+  <p class="section-title">Historial de lotes</p>
+  <div style="overflow-x:auto">
+    <table>
+      <thead><tr>
+        <th>Código</th><th>Método</th><th>HF (kg/t)</th><th>Energía (kWh/t)</th>
+        <th>Efluentes (m³/t)</th><th>Recuperación (%)</th><th>Pureza (%)</th><th>Estado</th>
+      </tr></thead>
+      <tbody id="tbody-historial"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ALERTAS -->
+<div id="tab-alertas" class="section">
+  <p class="section-title">Alertas activas</p>
+  <div id="alertas-container"></div>
+</div>
+
+<!-- COMPARACIÓN -->
+<div id="tab-comparacion" class="section">
+  <p class="section-title">Comparación antes y después de estrategias de circularidad</p>
+  <div class="compare-table">
+    <div class="compare-row header-row">
+      <span>Indicador</span>
+      <span>Antes (referencia)</span>
+      <span>Después (meta)</span>
+    </div>
+    <div class="compare-row"><span>Consumo HF (kg/t)</span><span class="before">45</span><span class="after">0 — sustitución alcalina</span></div>
+    <div class="compare-row"><span>Energía (kWh/t)</span><span class="before">3.200</span><span class="after">3.200 — 100% renovable</span></div>
+    <div class="compare-row"><span>Efluentes (m³/t)</span><span class="before">1.8</span><span class="after">0.3 — neutralización</span></div>
+    <div class="compare-row"><span>Recuperación (%)</span><span class="before">12</span><span class="after">65 — reciclaje fin de vida</span></div>
+    <div class="compare-row"><span>Pureza final (%)</span><span class="before">99.5</span><span class="after">99.9 — purif. alcalina mejorada</span></div>
+  </div>
+  <div class="legend" style="margin-top:16px">
+    <span class="legend-item"><span class="legend-dot" style="background:#F09595"></span>Antes</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#97C459"></span>Después</span>
+  </div>
+  <div class="chart-wrap" style="height:220px"><canvas id="chartCompara" role="img" aria-label="Comparación antes y después de estrategias">Comparación de indicadores antes y después.</canvas></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
